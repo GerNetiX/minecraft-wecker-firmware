@@ -1,0 +1,10 @@
+{
+  "name": "minecraft-wecker-installer",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:web": "esbuild site/installer.js --bundle --format=esm --minify --outfile=site/assets/install.js"
+  },
+  "dependencies": {"esp-web-tools": "10.5.2"},
+  "devDependencies": {"esbuild": "0.27.0"}
+}

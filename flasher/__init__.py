@@ -1,0 +1,1 @@
+"""GerNetiX Minecraft-Wecker installer."""

@@ -1,0 +1,20 @@
+from pathlib import Path
+import hashlib
+import zipfile
+root = Path(__file__).resolve().parents[1]
+out = root/'artifacts'
+out.mkdir(exist_ok=True)
+for channel in ('stable', 'preview'):
+    name = 'Minecraft-Wecker-Firmware-1.0.0.zip' if channel == 'stable' else 'Minecraft-Wecker-Firmware-Vorschau-2026-10-26.zip'
+    with zipfile.ZipFile(out/name, 'w', zipfile.ZIP_DEFLATED) as z:
+        for file in sorted((root/'firmware'/channel).glob('*')):
+            z.write(file, file.name)
+        z.write(root/'firmware/catalog.json', 'catalog.json')
+        z.write(root/'README.md', 'LIESMICH.md')
+        z.write(root/'THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md')
+        for file in (root/'licenses').rglob('*'):
+            if file.is_file():
+                z.write(file, file.relative_to(root))
+checks = [f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}' for p in sorted(out.glob('*.zip'))]
+(out/'SHA256SUMS.txt').write_text('\n'.join(checks)+'\n')
+print('\n'.join(checks))
