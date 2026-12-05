@@ -1,6 +1,6 @@
 # Minecraft-Wecker · Firmware & Flash-Tool
 
-Öffentliche Downloads für Svens Minecraft-Wecker mit Spiele-Sammlung.
+Öffentliche Downloads für den GerNetiX-Minecraft-Wecker mit Spiele-Sammlung.
 
 **[Im Browser installieren](https://gernetix.github.io/minecraft-wecker-firmware/)** · **[Programme und Firmware herunterladen](https://github.com/GerNetiX/minecraft-wecker-firmware/releases/latest)**
 
