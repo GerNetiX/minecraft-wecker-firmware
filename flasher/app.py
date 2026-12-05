@@ -26,7 +26,7 @@ def main():
         from PySide6 import QtCore, QtWidgets
         esptool.main(["version"])
         from serial.tools import list_ports
-        result = {"bundles": {c: load_bundle(root, c)["version"] for c in ("stable", "preview")},
+        result = {"bundles": {c: load_bundle(root, c)["version"] for c in ("stable",)},
                   "esptool": esptool.__version__, "qt": QtCore.qVersion(), "serial_opened": False}
         if args.report:
             Path(args.report).write_text(json.dumps(result, indent=2), encoding="utf-8")
@@ -80,8 +80,7 @@ def main():
             board.setWordWrap(True)
             layout.addWidget(board)
             self.channel = QComboBox()
-            self.channel.addItem("Empfohlen · bestaetigter Stand vom 21.10.2026", "stable")
-            self.channel.addItem("Vorschau · Mikrofon / Akkuschutz · Boardtest offen", "preview")
+            self.channel.addItem("Firmware 1.1.0 · USB-Betrieb ohne Akku", "stable")
             layout.addWidget(self.channel)
             row = QHBoxLayout()
             self.ports = QComboBox()
@@ -118,7 +117,7 @@ def main():
                                "QPushButton{padding:9px 14px;background:#1a567b;color:white;border:0;border-radius:6px} "
                                "QPushButton:disabled{background:#a0aab6}")
             try:
-                for channel in ("stable", "preview"):
+                for channel in ("stable",):
                     load_bundle(root, channel)
             except Exception as error:
                 self.status.setText(str(error))
@@ -143,10 +142,9 @@ def main():
                 QMessageBox.information(self, "USB-Verbindung fehlt", "Bitte das Board anschliessen und USB suchen.")
                 return
             channel = self.channel.currentData()
-            extra = "\n\nVORSCHAU: Mikrofon und Akkuschutz sind noch nicht am Board bestaetigt." if channel == "preview" else ""
             answer = QMessageBox.question(self, "Neuinstallation bestaetigen",
                 f"Ist an {port} dein ES3C28P angeschlossen?\n\nVorhandene Firmware, WLAN-Einstellungen und Weckzeiten werden geloescht."
-                f"{extra}\n\nJetzt installieren?", QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                "\n\nJetzt installieren?", QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No)
             if answer != QMessageBox.StandardButton.Yes:
                 return

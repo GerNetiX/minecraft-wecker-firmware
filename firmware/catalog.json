@@ -5,9 +5,12 @@
   "board": "ES3C28P N16R8",
   "channels": {
     "stable": {
-      "version": "1.0.0",
-      "firmware_build_date": "2026-10-21",
-      "board_tested": true,
+      "version": "1.1.0",
+      "firmware_build_date": "2026-12-05",
+      "board_tested": false,
+      "battery_monitor_enabled": false,
+      "battery_protection_sleep_enabled": false,
+      "source_snapshot_sha256": "37cb7fd11d02f791704012a14b20155bd477532121d81b3aa9e3af4e05a4336e",
       "factory_image": "firmware/stable/factory.bin",
       "files": [
         {
@@ -27,46 +30,13 @@
         },
         {
           "path": "firmware/stable/firmware.bin",
-          "size": 1656224,
-          "sha256": "1b3c98b102b33b273c6071da9b11a6f43869c6a6c69f0bbdf6e5fdc096c62629"
+          "size": 1645968,
+          "sha256": "9d5cdfbbcbd45aed3cb2e81d8991d272bf04d8e467d725f1e3c9da655313ff2b"
         },
         {
           "path": "firmware/stable/factory.bin",
-          "size": 1787296,
-          "sha256": "ae20d4c8149f9b54d08c87fff02e136b0a9850c4014cf580febdbc08eda57582"
-        }
-      ]
-    },
-    "preview": {
-      "version": "2026.10.26-preview",
-      "firmware_build_date": "2026-10-26",
-      "board_tested": false,
-      "factory_image": "firmware/preview/factory.bin",
-      "files": [
-        {
-          "path": "firmware/preview/bootloader.bin",
-          "size": 21088,
-          "sha256": "a6117c78e52d86a23850981cb312b3052c0babefe93ddcae8bf6587fae7c151a"
-        },
-        {
-          "path": "firmware/preview/partitions.bin",
-          "size": 3072,
-          "sha256": "bee9eca459cc08fe5c5a25c7e4c329725dcf66099d3d5c9a18b8d53a19af04af"
-        },
-        {
-          "path": "firmware/preview/ota_data_initial.bin",
-          "size": 8192,
-          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
-        },
-        {
-          "path": "firmware/preview/firmware.bin",
-          "size": 1670224,
-          "sha256": "5a8c44df88d7feced48b8ceeb2cd00dc4b78b20dec8a1ff8cf05b34b651da71c"
-        },
-        {
-          "path": "firmware/preview/factory.bin",
-          "size": 1801296,
-          "sha256": "14afa4a9be5f2272b01305a50db786af9893ef08cf1cec7239835fe91b428fc6"
+          "size": 1777040,
+          "sha256": "8eab72a37378bb6859bd1fcca7d78693b665ed0bd8a330a2996ca8dca466982e"
         }
       ]
     }

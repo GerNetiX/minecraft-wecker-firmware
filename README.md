@@ -34,18 +34,13 @@ Die Programme arbeiten **offline**, enthalten ihre Python-Laufzeit und brauchen 
 
 | Stand | Status | Inhalt |
 | --- | --- | --- |
-| **1.0.0 · empfohlen** | Firmware vom 21.10.2026, am Board im bisherigen Projektbetrieb bestätigt | Uhr, drei täglich wiederkehrende Weckzeiten, fünf synthetische Wecktöne, Spiele, Touch-WLAN-Einrichtung, globale Lautstärke, Akku-Spannungsschätzung und Backlight-Abschaltung |
-| **Vorschau 26.10.2026** | Kompiliert und hostgetestet, **Boardtest offen** | Zusätzlich lokale Klatschreaktion und vorläufiger Deep-Sleep-Akkuschutz |
+| **1.1.0 · USB-Betrieb** | Kompiliert und am Rechner getestet, Boardtest offen | Drei tägliche Weckzeiten, acht Wecktöne, Spiele, Touch-WLAN-Einrichtung und lokale Klatschreaktion. Ohne Akkuanzeige, Akkumessung oder Akkuschutzschlaf. |
 
-Der empfohlene Stand entspricht exakt der bereits bestätigten App-Datei mit SHA-256 `1b3c98b102b33b273c6071da9b11a6f43869c6a6c69f0bbdf6e5fdc096c62629`.
-
-Die Prozentanzeige ist eine grobe Schätzung aus der Akkuspannung, keine genaue Kapazitätsmessung. Das Board meldet der Firmware weder USB-Versorgung noch Ladestrom zuverlässig.
-
-In der **Vorschau** führt eine mindestens eine Minute lang mehrfach bestätigte Spannung von höchstens 3,30 V in Deep Sleep. Alle fünf Minuten wird geprüft, ab 3,50 V startet die Anwendung wieder. **Im Schutzschlaf klingelt kein Alarm.** Die Schwellen sind nicht am konkreten Akku kalibriert; der Akku wird nicht elektrisch getrennt. Das Laden-Problem aus der Entwicklung ist damit nicht als behoben nachgewiesen. Klatschpegel, Gesamtschlafstrom und Wiederanlauf benötigen den physischen Boardtest. **Freie Sprachbefehle, „Hey Nexi“, Sprachdienst und gesprochene Antworten sind auch in der Vorschau nicht aktiv.**
+Die Hintergrundbeleuchtung geht nach fünf Minuten Inaktivität weiterhin aus. Touch und Weckalarm bleiben aktiv. Ältere Stände mit Akkufunktionen stehen im [archivierten Release v1.0.0](https://github.com/GerNetiX/minecraft-wecker-firmware/releases/tag/v1.0.0).
 
 ## Einzelne Binaries
 
-Unter [`firmware/stable/`](firmware/stable/) und [`firmware/preview/`](firmware/preview/) liegen:
+Unter [`firmware/stable/`](firmware/stable/) liegen:
 
 | Datei | Adresse | Zweck |
 | --- | --- | --- |
@@ -55,7 +50,7 @@ Unter [`firmware/stable/`](firmware/stable/) und [`firmware/preview/`](firmware/
 | `ota_data_initial.bin` | `0xF000` | Initiale OTA-Auswahl |
 | `firmware.bin` | `0x20000` | Anwendung in `ota_0` |
 
-[`firmware/catalog.json`](firmware/catalog.json) enthält Versionen, Größen und SHA-256-Prüfsummen. Das komplette Neuinstallationsimage wurde aus diesen bereits kompilierten Dateien zusammengesetzt; hierfür wurde die Firmware nicht neu kompiliert. Es enthält **keinen Geräte-Flashdump, kein provisioniertes NVS und keine privaten Schlüssel**. Eine einzelne App-Datei ist kein vollständiges Erstinstallationspaket. Bei manuellen Updates ist zusätzlich zu prüfen, welcher OTA-Slot aktiv ist; ein Schreiben nach `0x20000` allein garantiert bei vorhandener OTA-Auswahl nicht den Start dieser App.
+[`firmware/catalog.json`](firmware/catalog.json) enthält Versionen, Größen und SHA-256-Prüfsummen. Das komplette Neuinstallationsimage wurde aus diesen bereits kompilierten Dateien zusammengesetzt; die Firmware für Release 1.1.0 wurde neu kompiliert. Es enthält **keinen Geräte-Flashdump, kein provisioniertes NVS und keine privaten Schlüssel**. Eine einzelne App-Datei ist kein vollständiges Erstinstallationspaket. Bei manuellen Updates ist zusätzlich zu prüfen, welcher OTA-Slot aktiv ist; ein Schreiben nach `0x20000` allein garantiert bei vorhandener OTA-Auswahl nicht den Start dieser App.
 
 ## Falls die Verbindung nicht klappt
 

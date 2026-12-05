@@ -10,11 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class InstallerTests(unittest.TestCase):
-    def test_confirmed_stable_binary_and_complete_factory_layout(self):
+    def test_complete_factory_layout_and_usb_profile(self):
         bundle = load_bundle(ROOT, "stable")
-        app = (ROOT / 'firmware/stable/firmware.bin').read_bytes()
-        self.assertEqual(hashlib.sha256(app).hexdigest(), '1b3c98b102b33b273c6071da9b11a6f43869c6a6c69f0bbdf6e5fdc096c62629')
-        for channel in ('stable', 'preview'):
+        self.assertIs(bundle['battery_monitor_enabled'], False)
+        self.assertIs(bundle['battery_protection_sleep_enabled'], False)
+        for channel in ('stable',):
             factory = (ROOT / f'firmware/{channel}/factory.bin').read_bytes()
             for offset, name in [(0, 'bootloader.bin'), (0x8000, 'partitions.bin'), (0xf000, 'ota_data_initial.bin'), (0x20000, 'firmware.bin')]:
                 content = (ROOT / f'firmware/{channel}/{name}').read_bytes()
@@ -31,7 +31,7 @@ class InstallerTests(unittest.TestCase):
             resources.mkdir(); frameworks.mkdir()
             shutil.copytree(ROOT / 'firmware', resources / 'firmware')
             (frameworks / 'firmware').symlink_to('../Resources/firmware', target_is_directory=True)
-            self.assertEqual(load_bundle(frameworks, 'stable')['version'], '1.0.0')
+            self.assertEqual(load_bundle(frameworks, 'stable')['version'], load_bundle(ROOT, 'stable')['version'])
 
     def test_explicit_erasure_consent_and_no_shell_command(self):
         with self.assertRaises(ValueError):
@@ -95,8 +95,9 @@ class InstallerTests(unittest.TestCase):
                 load_bundle(copy, 'stable')
 
     def test_web_manifests_resolve_to_same_binaries(self):
-        for channel in ('stable', 'preview'):
+        for channel in ('stable',):
             manifest = json.loads((ROOT / f'site/manifest-{channel}.json').read_text())
+            self.assertEqual(manifest['version'], load_bundle(ROOT, channel)['version'])
             build = manifest['builds'][0]
             self.assertEqual(build['chipFamily'], 'ESP32-S3')
             self.assertEqual(build['parts'][0]['offset'], 0)

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-CHANNELS = {"stable", "preview"}
+CHANNELS = {"stable"}
 BOARD = "ES3C28P · ESP32-S3 · 16 MB Flash / 8 MB PSRAM"
 
 

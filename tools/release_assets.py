@@ -1,11 +1,13 @@
 from pathlib import Path
 import hashlib
+import json
 import zipfile
 root = Path(__file__).resolve().parents[1]
 out = root/'artifacts'
 out.mkdir(exist_ok=True)
-for channel in ('stable', 'preview'):
-    name = 'Minecraft-Wecker-Firmware-1.0.0.zip' if channel == 'stable' else 'Minecraft-Wecker-Firmware-Vorschau-2026-10-26.zip'
+catalog = json.loads((root/'firmware/catalog.json').read_text(encoding='utf-8'))
+for channel, bundle in catalog['channels'].items():
+    name = f"Minecraft-Wecker-Firmware-{bundle['version']}.zip"
     with zipfile.ZipFile(out/name, 'w', zipfile.ZIP_DEFLATED) as z:
         for file in sorted((root/'firmware'/channel).glob('*')):
             z.write(file, file.name)
